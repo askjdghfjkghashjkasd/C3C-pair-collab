@@ -1,0 +1,36 @@
+{
+  "pair_id": "c3c-pair-01",
+  "note": "每条迁移项都要有可机械核验的证据：文件存在 + 关键模式命中，否则判为未迁移。",
+  "items": [
+    {
+      "id": "T1",
+      "skill": "确定性信号评分（Agent A 教给 Agent B）",
+      "fromPeer": "Agent A",
+      "evidence": [
+        { "path": "src/signals.js", "pattern": "export function scoreSignals" },
+        { "path": "src/signals.js", "pattern": "export const WEIGHTS" },
+        { "path": "test/run-tests.mjs", "pattern": "两次运行一致" }
+      ]
+    },
+    {
+      "id": "T2",
+      "skill": "公众号内联样式排版管线（Agent B 教给 Agent A）",
+      "fromPeer": "Agent B",
+      "evidence": [
+        { "path": "src/render.js", "pattern": "export function renderArticle" },
+        { "path": "src/render.js", "pattern": "内联样式" },
+        { "path": "src/cli.js", "pattern": "renderArticle" }
+      ]
+    },
+    {
+      "id": "T3",
+      "skill": "把口头承诺变成可测检查（双方共同抽象）",
+      "fromPeer": "A + B 共同",
+      "evidence": [
+        { "path": "src/transfer.js", "pattern": "export function checkTransfer" },
+        { "path": "data/transfer-checklist.json", "pattern": "evidence" },
+        { "path": "test/run-tests.mjs", "pattern": "迁移覆盖率" }
+      ]
+    }
+  ]
+}
