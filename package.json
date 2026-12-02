@@ -1,12 +1,13 @@
 {
   "name": "pairlab",
-  "version": "1.0.0",
-  "description": "C3C 双人协作与技能迁移：确定性信号评分 + 公众号排版管线 + 迁移覆盖检核",
+  "version": "1.1.0",
+  "description": "C3C 双人协作与技能迁移：确定性信号评分 + 公众号排版管线 + 迁移覆盖检核 + 联合验收",
   "type": "module",
   "bin": { "pairlab": "src/cli.js" },
   "scripts": {
     "test": "node test/run-tests.mjs",
-    "demo": "node src/cli.js demo"
+    "demo": "node src/cli.js demo",
+    "acceptance": "node src/acceptance.js"
   },
   "engines": { "node": ">=18" },
   "license": "MIT"

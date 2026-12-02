@@ -21,9 +21,12 @@
 
 ```bash
 node --version          # 需要 >= 18
-node test/run-tests.mjs # 8 项自检
+node test/run-tests.mjs  # 8 项单元自检
+node src/acceptance.js   # 8 项联合验收（含责任方，退出码 0/1）
 node src/cli.js demo    # 在自己身上跑一遍：评分 + 渲染 + 迁移检核
 ```
+
+`src/acceptance.js` 是本仓库的**联合成果**：它不调用测试文件，而是直接调用三块能力的公开接口，并额外起子进程走一遍真实 CLI。每条验收项都标注由哪一方提出、负责什么，详见 [`docs/联合成果.md`](docs/联合成果.md)。
 
 单条能力：
 
@@ -40,15 +43,18 @@ src/signals.js               信号抽取 + 评分（25/30/25/20 四维）
 src/render.js                公众号排版（全内联样式）
 src/transfer.js              迁移覆盖检核
 src/cli.js                   命令行入口
+src/acceptance.js            联合成果：8 项一键验收（含责任方标注）
 data/transfer-checklist.json 迁移证据清单（每条都要能机械核验）
 test/run-tests.mjs           8 项自检，含注入转义与假证据反例
 docs/协作记录.md             分工、互教课程、互检意见与裁决
 docs/AI日志.md               逐轮 AI 使用记录与迭代
+docs/联合成果.md             联合成果验收记录：分工归属、验收项、已知不足
 docs/AAR.md                  复盘：做对了什么、卡在哪、下一步怎么改
 ```
 
 ## 验收口径
 
+- `node src/acceptance.js` 8/8 通过、退出码 0（这是联合成果的验收入口，覆盖下列三条）；
 - `node test/run-tests.mjs` 全绿；
 - `node src/cli.js transfer` 覆盖率 100%，且删掉任一证据文件后会掉分（`test/run-tests.mjs` 里有反例）；
 - 渲染输出不含外链样式表，且对 `<script>` 做转义。
